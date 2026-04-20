@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>AuthFlow</title></head>
+<body>
+<h1>AuthFlow - Login System</h1>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}<p style="color:red">{{ messages[0] }}</p>{% endif %}
+{% endwith %}
+<table><tr>
+<td style="padding:20px; border:1px solid black;">
+<h3>Jisajili</h3>
+<form method="POST" action="/register">
+  Email: <input name="email" type="email" required><br><br>
+  Password: <input name="password" type="password" required><br><br>
+  <button>Jisajili</button>
+</form>
+</td>
+<td style="padding:20px; border:1px solid black;">
+<h3>Login</h3>
+<form method="POST" action="/login">
+  Email: <input name="email" type="email" required><br><br>
+  Password: <input name="password" type="password" required><br><br>
+  <button>Login</button>
+</form>
+<h4>Umesahau Password?</h4>
+<form method="POST" action="/forgot">
+  Email: <input name="email" type="email" required>
+  <button>Tuma Link</button>
+</form>
+</td>
+</tr></table>
+</body>
+</html>
